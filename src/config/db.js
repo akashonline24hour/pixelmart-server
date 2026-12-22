@@ -8,6 +8,8 @@ const INDEXES = [
   ["user", { email: 1 }, {}],
   ["user", { role: 1, status: 1 }, {}],
   ["categories", { slug: 1 }, { unique: true }],
+  ["products", { sellerId: 1, createdAt: -1 }, {}],
+  ["products", { status: 1, createdAt: -1 }, {}],
 ];
 
 async function ensureIndexes(db) {
