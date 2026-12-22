@@ -3,6 +3,24 @@ import { MongoClient } from "mongodb";
 let client;
 let dbPromise;
 
+// [collection, keys, options]. Add a line here whenever a module needs a new index.
+const INDEXES = [
+  ["user", { email: 1 }, {}],
+  ["user", { role: 1, status: 1 }, {}],
+  ["categories", { slug: 1 }, { unique: true }],
+];
+
+async function ensureIndexes(db) {
+  for (const [collection, keys, options] of INDEXES) {
+    try {
+      await db.collection(collection).createIndex(keys, options);
+    } catch (err) {
+      // One failing index must not block the others
+      console.error(`Could not create index on ${collection}:`, err.message);
+    }
+  }
+}
+
 // One shared connection, opened on the first request and reused afterwards.
 // This works locally and on Vercel (serverless).
 export function getDb() {
@@ -15,9 +33,11 @@ export function getDb() {
     client = new MongoClient(uri);
     dbPromise = client
       .connect()
-      .then(() => {
+      .then(async () => {
+        const db = client.db(dbName);
+        await ensureIndexes(db);
         console.log(`Connected to MongoDB (${dbName})`);
-        return client.db(dbName);
+        return db;
       })
       .catch((err) => {
         dbPromise = undefined; // allow a retry on the next request
