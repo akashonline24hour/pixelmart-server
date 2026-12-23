@@ -10,6 +10,12 @@ const INDEXES = [
   ["categories", { slug: 1 }, { unique: true }],
   ["products", { sellerId: 1, createdAt: -1 }, {}],
   ["products", { status: 1, createdAt: -1 }, {}],
+  ["products", { status: 1, category: 1, finalPrice: 1 }, {}],
+  ["products", { status: 1, finalPrice: 1 }, {}],
+  ["products", { status: 1, totalSales: -1 }, {}],
+  ["products", { status: 1, ratingAverage: -1 }, {}],
+  ["products", { status: 1, fileType: 1 }, {}],
+  ["products", { sellerId: 1, status: 1 }, {}],
 ];
 
 async function ensureIndexes(db) {
