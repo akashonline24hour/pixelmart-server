@@ -96,8 +96,14 @@ export async function updateProductHandler(req, res) {
       .json({ message: "Archived products cannot be edited" });
   }
 
+  // The browser never sees the storage key, so a missing key means "keep the current file"
+  const body = {
+    ...req.body,
+    fileKey: clean(req.body?.fileKey) || existing.fileKey,
+  };
+
   const categories = (await listActiveCategories(db)).map((item) => item.name);
-  const { errors, data } = validateProduct(req.body, categories);
+  const { errors, data } = validateProduct(body, categories);
   if (errors.length)
     return res.status(400).json({ message: errors[0], errors });
 
