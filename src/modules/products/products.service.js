@@ -44,6 +44,7 @@ export async function createProduct(db, seller, data, file) {
   const now = new Date();
   const product = {
     ...data,
+    finalPrice: data.discountPrice ?? data.price,
     fileType: file.fileType,
     fileSize: file.fileSize,
     fileName: file.fileName,
@@ -110,7 +111,12 @@ export async function updateProduct(db, existing, data, file) {
     (field) => JSON.stringify(existing[field]) !== JSON.stringify(data[field]),
   );
 
-  const changes = { ...data, ...(file ?? {}), updatedAt: new Date() };
+  const changes = {
+    ...data,
+    ...(file ?? {}),
+    finalPrice: data.discountPrice ?? data.price,
+    updatedAt: new Date(),
+  };
 
   // A rejected product is resubmitted. An approved one is re-checked
   // when something important changed.

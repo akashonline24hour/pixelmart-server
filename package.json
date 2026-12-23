@@ -8,7 +8,8 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "set-role": "node scripts/set-role.js",
-    "seed:categories": "node scripts/seed-categories.js"
+    "seed:categories": "node scripts/seed-categories.js",
+    "backfill:final-price": "node scripts/backfill-final-price.js"
   },
   "type": "module",
   "keywords": [],
