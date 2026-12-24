@@ -49,10 +49,10 @@ export async function getStoredFileSize(key) {
   return file ? (file.metadata?.size ?? 0) : null;
 }
 
-// A short-lived download link. Used by the downloads module in a later step.
-export async function createDownloadUrl(key, seconds = 60) {
+// A short-lived download link. fileName is the name the browser saves the file as.
+export async function createDownloadUrl(key, seconds = 60, fileName = true) {
   const { data, error } = await bucket().createSignedUrl(key, seconds, {
-    download: true,
+    download: fileName,
   });
   if (error)
     throw new Error(`Could not create the download link: ${error.message}`);
