@@ -32,6 +32,11 @@ const INDEXES = [
   ["payments", { transactionId: 1 }, {}],
   ["payments", { status: 1, createdAt: -1 }, {}],
   ["payments", { buyerId: 1, createdAt: -1 }, {}],
+  ["reviews", { productId: 1, buyerId: 1 }, { unique: true }],
+  ["reviews", { productId: 1, status: 1, createdAt: -1 }, {}],
+  ["reviews", { sellerId: 1, status: 1, createdAt: -1 }, {}],
+  ["reviews", { buyerId: 1, createdAt: -1 }, {}],
+  ["reviews", { status: 1, createdAt: -1 }, {}],
 ];
 
 async function ensureIndexes(db) {
