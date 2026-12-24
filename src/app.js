@@ -3,6 +3,7 @@ import cors from "cors";
 import { getDb } from "./config/db.js";
 import apiRoutes from "./routes/index.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import { stripeWebhook } from "./modules/orders/orders.webhook.js";
 
 const app = express();
 
@@ -19,6 +20,14 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
+// Stripe checks its signature against the raw body, so this comes before express.json()
+app.post(
+  "/api/payments/webhook",
+  express.raw({ type: "application/json" }),
+  stripeWebhook,
+);
+
 app.use(express.json());
 
 // Root check (does not need the database)

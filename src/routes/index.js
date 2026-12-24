@@ -4,18 +4,24 @@ import usersRoutes from "../modules/users/users.routes.js";
 import categoriesRoutes from "../modules/categories/categories.routes.js";
 import productsRoutes from "../modules/products/products.routes.js";
 import adminProductsRoutes from "../modules/products/products.admin.routes.js";
-import checkRoutes from "../modules/check/check.routes.js";
 import sellersRoutes from "../modules/sellers/sellers.routes.js";
+import cartRoutes from "../modules/cart/cart.routes.js";
+import ordersRoutes from "../modules/orders/orders.routes.js";
+import downloadsRoutes from "../modules/downloads/downloads.routes.js";
+import checkRoutes from "../modules/check/check.routes.js";
 
 const router = Router();
 
 // Each feature lives in src/modules/<name>. Add its router here.
 router.use("/health", healthRoutes);
 router.use("/users", usersRoutes);
-router.use("/sellers", sellersRoutes);
 router.use("/categories", categoriesRoutes);
 router.use("/products", productsRoutes);
 router.use("/admin/products", adminProductsRoutes);
+router.use("/sellers", sellersRoutes);
+router.use("/cart", cartRoutes);
+router.use("/orders", ordersRoutes);
+router.use("/downloads", downloadsRoutes);
 router.use("/check", checkRoutes); // temporary, removed later
 
 export default router;

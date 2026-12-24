@@ -16,6 +16,22 @@ const INDEXES = [
   ["products", { status: 1, ratingAverage: -1 }, {}],
   ["products", { status: 1, fileType: 1 }, {}],
   ["products", { sellerId: 1, status: 1 }, {}],
+  ["orders", { buyerId: 1, createdAt: -1 }, {}],
+  ["orders", { orderNumber: 1 }, { unique: true }],
+  [
+    "orders",
+    { stripeSessionId: 1 },
+    {
+      unique: true,
+      partialFilterExpression: { stripeSessionId: { $type: "string" } },
+    },
+  ],
+  ["orders", { paymentStatus: 1, createdAt: -1 }, {}],
+  ["orders", { "items.sellerId": 1, paymentStatus: 1, createdAt: -1 }, {}],
+  ["payments", { stripeSessionId: 1 }, { unique: true }],
+  ["payments", { transactionId: 1 }, {}],
+  ["payments", { status: 1, createdAt: -1 }, {}],
+  ["payments", { buyerId: 1, createdAt: -1 }, {}],
 ];
 
 async function ensureIndexes(db) {
