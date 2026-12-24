@@ -37,6 +37,11 @@ const INDEXES = [
   ["reviews", { sellerId: 1, status: 1, createdAt: -1 }, {}],
   ["reviews", { buyerId: 1, createdAt: -1 }, {}],
   ["reviews", { status: 1, createdAt: -1 }, {}],
+  [
+    "user",
+    { "sellerApplication.status": 1, "sellerApplication.submittedAt": -1 },
+    { partialFilterExpression: { sellerApplication: { $exists: true } } },
+  ],
 ];
 
 async function ensureIndexes(db) {
