@@ -44,6 +44,10 @@ const INDEXES = [
   ],
   ["orders", { buyerId: 1, paymentStatus: 1, paidAt: -1 }, {}],
   ["orders", { "items.sellerId": 1, paymentStatus: 1, paidAt: -1 }, {}],
+  ["user", { createdAt: -1 }, {}],
+  ["orders", { status: 1, createdAt: -1 }, {}],
+  ["orders", { buyerEmail: 1 }, {}],
+  ["payments", { createdAt: -1 }, {}],
 ];
 
 async function ensureIndexes(db) {

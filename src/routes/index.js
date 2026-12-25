@@ -14,6 +14,9 @@ import adminReviewsRoutes from "../modules/reviews/reviews.admin.routes.js";
 import sellerApplicationsRoutes from "../modules/sellerApplications/sellerApplications.routes.js";
 import adminSellerApplicationsRoutes from "../modules/sellerApplications/sellerApplications.admin.routes.js";
 import dashboardRoutes from "../modules/dashboard/dashboard.routes.js";
+import adminUsersRoutes from "../modules/users/users.admin.routes.js";
+import adminOrdersRoutes from "../modules/orders/orders.admin.routes.js";
+import adminPaymentsRoutes from "../modules/payments/payments.admin.routes.js";
 
 const router = Router();
 
@@ -33,5 +36,10 @@ router.use("/admin/reviews", adminReviewsRoutes);
 router.use("/seller-applications", sellerApplicationsRoutes);
 router.use("/admin/sellers", adminSellerApplicationsRoutes);
 router.use("/dashboard", dashboardRoutes);
+
+// Admin routes for users, orders, and payments
+router.use("/admin/users", adminUsersRoutes);
+router.use("/admin/orders", adminOrdersRoutes);
+router.use("/admin/payments", adminPaymentsRoutes);
 
 export default router;
