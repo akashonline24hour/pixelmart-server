@@ -8,6 +8,7 @@ import {
   listForProduct,
   listForSeller,
   listMine,
+  listPendingReviews,
   removeReview,
   updateReview,
 } from "./reviews.service.js";
@@ -81,4 +82,8 @@ export async function adminRemove(req, res) {
     req.user.email,
   );
   reply(res, result, { message: "Review removed" });
+}
+
+export async function pendingReviews(req, res) {
+  res.json(await listPendingReviews(db(req), req.user.id));
 }

@@ -339,3 +339,39 @@ export async function removeReview(db, id, reason, adminEmail) {
   await refreshProductRating(db, review.productId);
   return { ok: true };
 }
+
+// Products this buyer paid for and has not reviewed yet
+export async function listPendingReviews(db, buyerId) {
+  const purchased = await db
+    .collection("orders")
+    .aggregate([
+      { $match: { buyerId, paymentStatus: "paid" } },
+      { $unwind: "$items" },
+      { $sort: { paidAt: -1 } },
+      {
+        $group: {
+          _id: "$items.productId",
+          name: { $first: "$items.name" },
+          thumbnail: { $first: "$items.thumbnail" },
+          purchasedAt: { $first: "$paidAt" },
+        },
+      },
+      { $sort: { purchasedAt: -1 } },
+    ])
+    .toArray();
+
+  const reviewed = new Set(
+    (
+      await reviews(db).find({ buyerId }).project({ productId: 1 }).toArray()
+    ).map((review) => review.productId),
+  );
+
+  return purchased
+    .filter((product) => !reviewed.has(product._id))
+    .map((product) => ({
+      productId: product._id,
+      name: product.name,
+      thumbnail: product.thumbnail,
+      purchasedAt: product.purchasedAt,
+    }));
+}

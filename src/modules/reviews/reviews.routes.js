@@ -6,6 +6,7 @@ import {
   latest,
   myReviews,
   myState,
+  pendingReviews,
   productReviews,
   remove,
   sellerReviews,
@@ -20,6 +21,7 @@ router.get("/product/:productId", productReviews);
 
 // Buyer
 router.get("/mine", verifyToken, verifyBuyer, myReviews);
+router.get("/pending", verifyToken, verifyBuyer, pendingReviews);
 router.get("/mine/:productId", verifyToken, verifyBuyer, myState);
 router.post("/", verifyToken, verifyBuyer, create);
 router.put("/:id", verifyToken, verifyBuyer, update);
