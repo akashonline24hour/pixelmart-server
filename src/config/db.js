@@ -42,6 +42,7 @@ const INDEXES = [
     { "sellerApplication.status": 1, "sellerApplication.submittedAt": -1 },
     { partialFilterExpression: { sellerApplication: { $exists: true } } },
   ],
+  ["orders", { buyerId: 1, paymentStatus: 1, paidAt: -1 }, {}],
 ];
 
 async function ensureIndexes(db) {

@@ -13,6 +13,7 @@ import reviewsRoutes from "../modules/reviews/reviews.routes.js";
 import adminReviewsRoutes from "../modules/reviews/reviews.admin.routes.js";
 import sellerApplicationsRoutes from "../modules/sellerApplications/sellerApplications.routes.js";
 import adminSellerApplicationsRoutes from "../modules/sellerApplications/sellerApplications.admin.routes.js";
+import dashboardRoutes from "../modules/dashboard/dashboard.routes.js";
 
 const router = Router();
 
@@ -31,5 +32,6 @@ router.use("/reviews", reviewsRoutes);
 router.use("/admin/reviews", adminReviewsRoutes);
 router.use("/seller-applications", sellerApplicationsRoutes);
 router.use("/admin/sellers", adminSellerApplicationsRoutes);
+router.use("/dashboard", dashboardRoutes);
 
 export default router;
