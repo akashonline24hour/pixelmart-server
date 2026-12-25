@@ -1,4 +1,5 @@
 import {
+  adminOverview,
   buyerOverview,
   sellerEarnings,
   sellerOverview,
@@ -21,4 +22,8 @@ export async function sellerSalesList(req, res) {
 
 export async function sellerEarningsStats(req, res) {
   res.json(await sellerEarnings(db(req), req.user));
+}
+
+export async function adminStats(req, res) {
+  res.json(await adminOverview(db(req)));
 }

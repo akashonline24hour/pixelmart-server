@@ -325,3 +325,125 @@ export async function sellerEarnings(db, seller) {
     })),
   };
 }
+
+// ---------- admin ----------
+
+export async function adminOverview(db) {
+  const months = lastMonths(6);
+  const signupMonth = {
+    $dateToString: { format: "%Y-%m", date: "$createdAt" },
+  };
+
+  const [
+    roleRows,
+    productRows,
+    orderFacets,
+    signupRows,
+    categoryRows,
+    pendingSellers,
+  ] = await Promise.all([
+    db
+      .collection("user")
+      .aggregate([
+        {
+          $group: { _id: { $ifNull: ["$role", "buyer"] }, count: { $sum: 1 } },
+        },
+      ])
+      .toArray(),
+    db
+      .collection("products")
+      .aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }])
+      .toArray(),
+    orders(db)
+      .aggregate([
+        {
+          $facet: {
+            all: [{ $count: "count" }],
+            paid: [
+              { $match: { paymentStatus: "paid" } },
+              {
+                $group: {
+                  _id: null,
+                  orders: { $sum: 1 },
+                  revenue: { $sum: "$total" },
+                },
+              },
+            ],
+            commission: [
+              { $match: { paymentStatus: "paid" } },
+              { $unwind: "$items" },
+              {
+                $group: {
+                  _id: null,
+                  commission: { $sum: "$items.commission" },
+                },
+              },
+            ],
+            monthly: [
+              {
+                $match: {
+                  paymentStatus: "paid",
+                  paidAt: { $gte: months[0].start },
+                },
+              },
+              {
+                $group: {
+                  _id: monthOf,
+                  orders: { $sum: 1 },
+                  revenue: { $sum: "$total" },
+                },
+              },
+            ],
+          },
+        },
+      ])
+      .toArray(),
+    db
+      .collection("user")
+      .aggregate([
+        { $match: { createdAt: { $gte: months[0].start } } },
+        { $group: { _id: signupMonth, users: { $sum: 1 } } },
+      ])
+      .toArray(),
+    db
+      .collection("products")
+      .aggregate([
+        { $match: { status: "approved" } },
+        { $group: { _id: "$category", count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $project: { _id: 0, category: "$_id", count: 1 } },
+      ])
+      .toArray(),
+    db
+      .collection("user")
+      .countDocuments({ "sellerApplication.status": "pending" }),
+  ]);
+
+  const roles = Object.fromEntries(roleRows.map((row) => [row._id, row.count]));
+  const products = Object.fromEntries(
+    productRows.map((row) => [row._id, row.count]),
+  );
+  const facets = orderFacets[0];
+  const paid = facets.paid[0];
+
+  return {
+    stats: {
+      totalUsers: roleRows.reduce((sum, row) => sum + row.count, 0),
+      sellers: roles.seller ?? 0,
+      buyers: roles.buyer ?? 0,
+      admins: roles.admin ?? 0,
+      totalProducts: productRows.reduce((sum, row) => sum + row.count, 0),
+      pendingProducts: products.pending ?? 0,
+      pendingSellerApplications: pendingSellers,
+      totalOrders: facets.all[0]?.count ?? 0,
+      paidOrders: paid?.orders ?? 0,
+      grossRevenue: round2(paid?.revenue),
+      platformEarnings: round2(facets.commission[0]?.commission),
+    },
+    monthly: fillMonths(months, facets.monthly, { orders: 0, revenue: 0 }).map(
+      (point) => ({ ...point, revenue: round2(point.revenue) }),
+    ),
+    registrations: fillMonths(months, signupRows, { users: 0 }),
+    categories: categoryRows,
+  };
+}
