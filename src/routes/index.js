@@ -8,7 +8,6 @@ import sellersRoutes from "../modules/sellers/sellers.routes.js";
 import cartRoutes from "../modules/cart/cart.routes.js";
 import ordersRoutes from "../modules/orders/orders.routes.js";
 import downloadsRoutes from "../modules/downloads/downloads.routes.js";
-import checkRoutes from "../modules/check/check.routes.js";
 import reviewsRoutes from "../modules/reviews/reviews.routes.js";
 import adminReviewsRoutes from "../modules/reviews/reviews.admin.routes.js";
 import sellerApplicationsRoutes from "../modules/sellerApplications/sellerApplications.routes.js";
@@ -30,7 +29,6 @@ router.use("/sellers", sellersRoutes);
 router.use("/cart", cartRoutes);
 router.use("/orders", ordersRoutes);
 router.use("/downloads", downloadsRoutes);
-router.use("/check", checkRoutes); // temporary, removed later
 router.use("/reviews", reviewsRoutes);
 router.use("/admin/reviews", adminReviewsRoutes);
 router.use("/seller-applications", sellerApplicationsRoutes);
