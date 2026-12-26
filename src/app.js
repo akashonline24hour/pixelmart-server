@@ -6,6 +6,7 @@ import { notFound, errorHandler } from "./middleware/errorHandler.js";
 import { stripeWebhook } from "./modules/orders/orders.webhook.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Allowed websites, for example: http://localhost:3000,https://your-site.vercel.app
 const allowedOrigins = (process.env.CLIENT_URLS || "http://localhost:3000")
