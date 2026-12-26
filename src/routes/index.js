@@ -16,11 +16,13 @@ import dashboardRoutes from "../modules/dashboard/dashboard.routes.js";
 import adminUsersRoutes from "../modules/users/users.admin.routes.js";
 import adminOrdersRoutes from "../modules/orders/orders.admin.routes.js";
 import adminPaymentsRoutes from "../modules/payments/payments.admin.routes.js";
+import aiRoutes from "../modules/ai/ai.routes.js";
 
 const router = Router();
 
 // Each feature lives in src/modules/<name>. Add its router here.
 router.use("/health", healthRoutes);
+router.use("/ai", aiRoutes);
 router.use("/users", usersRoutes);
 router.use("/categories", categoriesRoutes);
 router.use("/products", productsRoutes);
